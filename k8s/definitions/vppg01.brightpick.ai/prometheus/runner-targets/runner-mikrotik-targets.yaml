@@ -1,0 +1,122 @@
+---
+
+- targets:
+    - 'lukas.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: lukas
+- targets:
+    - 'eliska.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: eliska
+- targets:
+    - 'ales.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: ales
+- targets:
+    - 'chuck.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: chuck
+- targets:
+    - 'ralf.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: ralf
+- targets:
+    - 'norris.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: norris
+- targets:
+    - 'molly.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: molly
+- targets:
+    - 'honza.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: honza
+- targets:
+    - 'bruce.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: bruce
+- targets:
+    - 'janci.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: janci
+- targets:
+    - 'curry.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: curry
+- targets:
+    - 'funky.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: funky
+- targets:
+    - 'agassi.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: agassi
+- targets:
+    - 'spark.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: spark
+- targets:
+    - 'badadam.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: badadam
+- targets:
+    - 'svartur.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: svartur
+- targets:
+    - 'racer.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: racer
+- targets:
+    - 'heyhey.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: heyhey
+- targets:
+    - 'barny.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: barny
+- targets:
+    - 'flicker.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: flicker
+- targets:
+    - 'twirl.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: twirl
+- targets:
+    - 'twitch.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: twitch
+- targets:
+    - 'drift.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: drift
+- targets:
+    - 'bounce.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: bounce
+- targets:
+    - 'zing.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: zing
+- targets:
+    - 'wiggle.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: wiggle
+- targets:
+    - 'dash.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: dash
+- targets:
+    - 'tinker.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: tinker
+- targets:
+    - 'jolt.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: jolt
+- targets:
+    - 'shimmer.runner.vppg01.brightpick.ai:6000'
+  labels:
+    instance: shimmer

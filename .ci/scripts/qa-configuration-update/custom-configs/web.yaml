@@ -1,0 +1,9 @@
+wms:
+  use_customer_auth: False
+  url: ""
+  login_endpoint: ""
+  logout_endpoint: ""
+  user: ""
+  password: ""
+
+gchat_L1_room_url: ""

@@ -1,0 +1,24 @@
+managers:
+  picker:
+    use_fake_client: true
+  carry:
+    use_db_in_case_of_bad_tote_scan: always_use_db
+  charging:
+    enable_manager: true
+    expected_recharge_rate_battery_level_per_second: 0.5
+    expected_discharge_rate_battery_level_per_second: 0.0002
+
+debug:
+  auto_spawn_route_and_order_tote_at_input: false
+  auto_spawn_order_tote_period_in_seconds: 3
+  tote_count_interval_for_auto_spawned_route: [1, 5]
+  finalize_route_and_remove_order_totes: true
+  virtual_runner_type: OBSTACLE_DETECTING_VIRTUAL_RUNNER
+  time:
+    time_evolution: STEP_REAL_TIME
+    time_factor: 2.5
+  virtual_fleet:
+    enabled: true
+    persistent_state: true
+    publish_robot_state_period: 0.5
+    max_speed_up: 1

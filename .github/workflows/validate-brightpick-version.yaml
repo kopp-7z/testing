@@ -1,0 +1,109 @@
+---
+
+name: Validate brightpick versions
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'k8s/definitions/*.brightpick.ai/brightpick/values.yml'
+      - 'k8s/definitions/*.brightpick.ai/brightpick/values.yaml'
+      - 'argocd/clusters/*/*.brightpick.ai/**'
+
+jobs:
+  changes:
+    name: Detect changed paths
+    runs-on: ubuntu-latest
+    outputs:
+      legacy: ${{ steps.filter.outputs.legacy }}
+      argocd: ${{ steps.filter.outputs.argocd }}
+      argocd_files: ${{ steps.filter.outputs.argocd_files }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dorny/paths-filter@v4
+        id: filter
+        with:
+          list-files: json
+          filters: |
+            legacy:
+              - 'k8s/definitions/*.brightpick.ai/brightpick/values.yml'
+              - 'k8s/definitions/*.brightpick.ai/brightpick/values.yaml'
+            argocd:
+              - 'argocd/clusters/*/*.brightpick.ai/**'
+
+  validate_brightpick_version:
+    name: Validate brightpick versions
+    needs: changes
+    if: needs.changes.outputs.legacy == 'true'
+    runs-on: ubuntu-512mcpu
+    timeout-minutes: 12
+    steps:
+      - name: Install dependencies
+        env:
+          VERSION: v4.44.2
+          BINARY: yq_linux_amd64
+        run: |
+          mkdir -pm 700 "${HOME}/.local" && mkdir -pm 775 "${HOME}/.local/bin"
+          pushd /tmp
+          sudo apt update
+          sudo apt install wget
+          wget "https://github.com/mikefarah/yq/releases/download/${VERSION}/${BINARY}.tar.gz" -O - |\
+            tar xz && mv "${BINARY}" "$HOME/.local/bin/yq"
+          popd
+
+          # Check that the installation succeeded
+          yq --version
+
+      - name: Checkout repository - base branch
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+
+      # Checkout pull request branch instead of merge commit (required for the script)
+      - name: Checkout repository - PR branch
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+
+      - name: Debug 1
+        run:  git log -n2
+
+      - name: Run brightpick-app-version-check.sh
+        env:
+          GITHUB_USERNAME: ${{ secrets.GH_USER  }}
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN  }}
+        run: bash .ci/scripts/brightpick-app-version-check.sh
+
+  validate_argocd_brightpick_version:
+    name: Validate brightpick versions (argocd)
+    needs: changes
+    if: needs.changes.outputs.argocd == 'true'
+    runs-on: ubuntu-512mcpu
+    timeout-minutes: 12
+    steps:
+      - name: Checkout PR branch (shallow)
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+
+      - name: Setup mise-en-place (ytt)
+        uses: jdx/mise-action@v4
+        env:
+          # Stop config discovery at the repo root so the root mise.toml
+          # (kubectl/k9s/pre-commit/...) is not loaded — only argocd/mise.toml is.
+          MISE_CEILING_PATHS: ${{ github.workspace }}
+        with:
+          working_directory: ${{ github.workspace }}/argocd
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Run argocd-brightpick-version-check.py
+        env:
+          GITHUB_USERNAME: ${{ secrets.GH_USER }}
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+          CHANGED_FILES_JSON: ${{ needs.changes.outputs.argocd_files }}
+        run: uv run .ci/scripts/argocd-brightpick-version-check.py

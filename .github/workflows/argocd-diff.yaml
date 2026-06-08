@@ -1,0 +1,66 @@
+---
+name: "ArgoCD Diff"
+
+# yamllint disable-line rule:truthy
+on:
+  pull_request:
+    paths:
+      - .github/workflows/argocd-diff.yaml
+      - 'argocd/base/**'
+      - 'argocd/clusters/**'
+
+jobs:
+  render-and-diff:
+    name: Render and diff
+    runs-on: ubuntu-2-core
+    steps:
+      - name: Checkout PR branch
+        uses: actions/checkout@v6
+        with:
+          path: pr-branch
+          fetch-depth: 0
+
+      - name: Checkout base branch
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.base_ref }}
+          path: base-branch
+
+      - name: Get changed files
+        id: changed-files
+        uses: dorny/paths-filter@v4
+        with:
+          list-files: json
+          filters: |
+            argocd:
+              - 'argocd/base/**'
+              - 'argocd/clusters/**'
+
+      - name: Setup mise-en-place
+        if: steps.changed-files.outputs.argocd_files != '[]'
+        uses: jdx/mise-action@v4
+        env:
+          MISE_CEILING_PATHS: ${{ github.workspace }}/pr-branch
+        with:
+          working_directory: ${{ github.workspace }}/pr-branch/argocd
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Validate argocd clusters
+        if: steps.changed-files.outputs.argocd_files != '[]'
+        working-directory: pr-branch
+        run: |
+          mapfile -t changed_files < <(echo '${{ steps.changed-files.outputs.argocd_files }}' | jq -r '.[]')
+          bash .ci/scripts/validate-argocd-clusters.sh "${changed_files[@]}"
+
+      - name: Render and compare all clusters
+        if: steps.changed-files.outputs.argocd_files != '[]'
+        run: |
+          mapfile -t changed_files < <(echo '${{ steps.changed-files.outputs.argocd_files }}' | jq -r '.[]')
+          rc=0
+          bash pr-branch/.ci/scripts/argocd-diff.sh \
+            --base-dir base-branch \
+            --candidate-dir pr-branch \
+            -- "${changed_files[@]}" || rc=$?
+          # exit 1 = diffs (informational, surfaced for the reviewer)
+          # exit 2 = render failure (must block)
+          if [[ $rc -ge 2 ]]; then exit $rc; fi

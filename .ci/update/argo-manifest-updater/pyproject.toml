@@ -1,0 +1,19 @@
+[project]
+name = "argo-manifest-updater"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Tibor Csóka", email = "csokat@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "packaging==23.1"
+]
+
+[project.scripts]
+argo-manifest-updater = "argo_manifest_updater.update_charts:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

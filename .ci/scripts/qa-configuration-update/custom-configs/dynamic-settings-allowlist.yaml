@@ -1,0 +1,42 @@
+# dynamic_settings keys to preserve in deployment even when upstream's
+# logic_config.yaml::dynamic_settings doesn't list them. Without an entry here,
+# such keys are dropped on sync (treated as dangling/removed upstream).
+#
+# Mirror the nested structure of dynamic_settings:
+#   parent_key:
+#     child_key:           # leaf marker (null value) — preserve this key
+#                          # (whole subtree under it if a dict)
+#   another_subtree:       # null at non-leaf — preserve entire subtree below
+#
+configurable_locking_strategy_options:
+  min_number_of_lockable_order_lines:
+
+runner_job_provider_settings:
+  runners_designation:
+  input_tote_position_queue_max_size:
+  max_scan_tote_runners:
+  device_to_queue_max_size:
+  only_charging_and_dummy_jobs_when_battery_below_minimal_level_for_working:
+  max_take_away_wrong_tote_runners:
+  max_giraffe_runners_per_job:
+  max_collect_runners_per_order:
+  max_giraffe_slotting_runners:
+  waiting_for_input_tote_strategy:
+  automatic_max_collect_jobs_per_sku_linear_coefficients:
+  allow_restock_to_suboptimal_positions:
+  tote_overstay_limit_seconds_per_position:
+  max_collect_jobs_per_pallet_sku:
+  enable_balancing_slotting:
+  max_verification_runners:
+  runner_input_queue:
+  check_diverter_queue_before_charging:
+  custom_max_collect_jobs_per_sku:
+  direct_dispatch_runner_input_queue_settings:
+    tote_queue_size_to_runner_queue_size_per_device_for_auto_adjust:
+    tote_queue_size_running_average_factors_for_auto_adjust:
+
+charging_planner_settings:
+job_repository_settings:
+sku_merge:
+collect:
+runner_monitor_settings:

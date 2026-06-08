@@ -1,0 +1,67 @@
+name: Keycloak providers
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - utils/keycloak/provider-google-groups-mapper/**
+      - .github/workflows/keycloak-providers.yaml
+  pull_request:
+    branches:
+      - main
+    paths:
+      - utils/keycloak/provider-google-groups-mapper/**
+      - .github/workflows/keycloak-providers.yaml
+
+jobs:
+  build-test-publish:
+    name: Build, test and publish
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: utils/keycloak/provider-google-groups-mapper
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup mise-en-place
+        uses: jdx/mise-action@v4
+        env:
+          MISE_CEILING_PATHS: ${{ github.workspace }}/utils/keycloak
+        with:
+          working_directory: ${{ github.workspace }}/utils/keycloak/provider-google-groups-mapper
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Cache Gradle
+        uses: actions/cache@v5
+        with:
+          path: |
+            build-cache
+            ~/.gradle/caches
+          key: ${{ runner.os }}-keycloak-provider-google-gradle-${{ hashFiles(
+              'utils/keycloak/provider-google-groups-mapper/build.gradle',
+              'utils/keycloak/provider-google-groups-mapper/gradle.properties'
+            ) }}
+          restore-keys: |
+            ${{ runner.os }}-keycloak-provider-google-gradle-
+
+      - name: Compile Java classes
+        run: gradle classes
+
+      - name: Run tests
+        run: gradle test
+
+      - name: Build archives
+        run: gradle assemble
+
+      - name: Publish to GCP Artifact Registry
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: gradle publish
+        env:
+          MAVEN_REGISTRY_URL: "https://europe-maven.pkg.dev/brightpick-infrastructure/maven"
+          MAVEN_REGISTRY_GCP_CREDENTIALS: ${{ secrets.MAVEN_REGISTRY_GCP_CREDENTIALS }}

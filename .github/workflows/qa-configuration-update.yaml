@@ -1,0 +1,68 @@
+---
+
+name: QA - configurations update
+
+on:
+  pull_request:
+    types:
+      - closed
+    branches:
+      - main
+    paths:
+      - 'k8s/definitions/*.brightpick.ai/brightpick/values.yml'
+      - 'k8s/definitions/*.brightpick.ai/brightpick/values.yaml'
+      - '.github/workflows/qa-configuration-update.yaml'
+
+jobs:
+  qa_configuration_update:
+    name: QA - configuration update
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-512mcpu
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.10'
+
+      - name: Install python dependencies
+        run: python3 -m pip install GitPython requests ruamel.yaml pyyaml dataclasses-json semver pre-commit
+
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Checkout brightpick-deployment
+        uses: actions/checkout@v6
+        with:
+          repository: photoneo/brightpick-deployment
+          path: brightpick-deployment
+          ref: main
+          token: ${{ secrets.GH_TOKEN }}
+
+      - name: Checkout brightpick-configurations
+        uses: actions/checkout@v6
+        with:
+          repository: photoneo/brightpick-configurations
+          path: brightpick-configurations
+          ref: main
+          token: ${{ secrets.GH_TOKEN }}
+
+      - name: Set up Git user
+        run: |
+          git config --global user.name '${{ secrets.GH_USER }}'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+
+      - name: Run qa-configuration-update-production.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+        run: |
+          PR_NUMBER="${{ github.event.pull_request.number }}"
+          [ -z "$PR_NUMBER" ] && { echo "Error: Failed to get the PR number. Exiting"; exit 1; }
+
+          cd .ci/scripts/qa-configuration-update
+
+          python3 qa-configuration-update-production.py \
+            --configurations "${GITHUB_WORKSPACE}/brightpick-configurations"  \
+            --devops "${GITHUB_WORKSPACE}" \
+            --deployment "${GITHUB_WORKSPACE}/brightpick-deployment" \
+            --id "${PR_NUMBER}" \
+            --push

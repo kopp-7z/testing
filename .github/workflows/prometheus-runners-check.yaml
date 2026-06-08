@@ -1,0 +1,61 @@
+name: prometheus-runners-check
+
+on:
+  pull_request:
+    paths:
+      - 'ansible/inventory/**/hosts.yml'
+      - 'k8s/definitions/**/runner-targets/*.yaml'
+      - 'argocd/clusters/prod/**/runners.yaml'
+
+jobs:
+  check-runner-sync:
+    name: Check runner sync
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: pip install pyyaml
+
+      - name: Detect changed sites and check
+        run: |
+          CHANGED=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          echo "Changed files:"
+          echo "$CHANGED"
+
+          # Extract unique site codes from any relevant path
+          SITES=$(echo "$CHANGED" | \
+            grep -oP '[a-z0-9]+(?=\.brightpick\.ai)' | \
+            sort -u)
+
+          if [ -z "$SITES" ]; then
+            echo "No affected sites detected, skipping."
+            exit 0
+          fi
+
+          echo "Affected sites: $SITES"
+          ERRORS=0
+
+          for site in $SITES; do
+            # Legacy: prometheus runner-targets
+            if [ -d "k8s/definitions/$site.brightpick.ai/prometheus/runner-targets" ]; then
+              echo "==> Checking legacy: $site"
+              python3 .ci/scripts/check-runner-targets.py legacy $site || ERRORS=$((ERRORS+1))
+            fi
+
+            # Nextgen: argocd runners.yaml
+            if [ -f "argocd/clusters/prod/$site.brightpick.ai/runners.yaml" ]; then
+              echo "==> Checking nextgen: $site"
+              python3 .ci/scripts/check-runner-targets.py nextgen $site || ERRORS=$((ERRORS+1))
+            fi
+          done
+
+          exit $ERRORS

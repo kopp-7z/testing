@@ -1,0 +1,48 @@
+sensor_tote_presence_count_threshold: 2
+polling_rate_seconds: 0.5
+all_sensors_must_confirm_tote_presence: false
+spawn_tote_also_without_code: false
+fake_barcode_scanner_code_regexes: ["^10[0-9]{5}[L,R]{1}$"]
+tote_presence_sensors:
+  two_way_conveyor_IB0101:
+    visual_id: 1
+    connection:
+      url: ""
+    warehouse_position_id: 91101101
+    type: FAKE_TWO_WAY_CONVEYOR
+    two_way_conveyor_sensor_at_z1_position: True
+  two_way_conveyor_IB0201:
+    visual_id: 2
+    connection:
+      url: ""
+    warehouse_position_id: 91101201
+    type: FAKE_TWO_WAY_CONVEYOR
+    two_way_conveyor_sensor_at_z1_position: True
+  two_way_conveyor_IB0301:
+    visual_id: 3
+    connection:
+      url: ""
+    warehouse_position_id: 91101301
+    type: FAKE_TWO_WAY_CONVEYOR
+    two_way_conveyor_sensor_at_z1_position: True
+  two_way_conveyor_IB0401:
+    visual_id: 4
+    connection:
+      url: ""
+    warehouse_position_id: 91101401
+    type: FAKE_TWO_WAY_CONVEYOR
+    two_way_conveyor_sensor_at_z1_position: True
+  two_way_conveyor_IB0501:
+    visual_id: 5
+    connection:
+      url: ""
+    warehouse_position_id: 91101501
+    type: FAKE_TWO_WAY_CONVEYOR
+    two_way_conveyor_sensor_at_z1_position: True
+  two_way_conveyor_IB0601:
+    visual_id: 6
+    connection:
+      url: ""
+    warehouse_position_id: 91101601
+    type: FAKE_TWO_WAY_CONVEYOR
+    two_way_conveyor_sensor_at_z1_position: True

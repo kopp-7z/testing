@@ -1,0 +1,176 @@
+---
+
+name: "Terraform"
+
+# yamllint disable-line rule:truthy
+on:
+  schedule:
+    - cron: '0 0 * * 0'      # “At 00:00 on Sunday.”
+  push:
+    paths:
+      - .github/workflows/terraform.yaml
+      - 'tf/**'
+
+env:
+  TF_PLUGIN_CACHE_DIR: ${{ github.workspace }}/.terraform.d/plugin-cache
+
+jobs:
+  changed-dirs:
+    name: Parse changed dirs
+    runs-on: ubuntu-2-core
+    outputs:
+      matrix: ${{ steps.changed-dirs.outputs.changed_dirs }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Get changed tf/ files
+        id: changed-files
+        uses: dorny/paths-filter@v4
+        with:
+          list-files: json
+          filters: |
+            tf:
+              - tf/gcp-ra-*/**
+
+      # find only changed dirs under tf/
+      - name: Parse changed tf/ dirs
+        id: changed-dirs
+        run: |
+          echo "changed_dirs=$(echo '${{ steps.changed-files.outputs.tf_files }}' |
+            jq -c '[.[] | sub("^tf/"; "") | split("/")[0]] | unique')" >> $GITHUB_OUTPUT
+          cat $GITHUB_OUTPUT
+
+      - name: List changed dirs
+        run: echo '${{ steps.changed-dirs.outputs.changed_dirs }}'
+
+  format:
+    if: ${{ (github.ref != 'refs/heads/main') && (needs.changed-dirs.outputs.matrix != '[]') && (needs.changed-dirs.outputs.matrix != '') }}
+    needs: [changed-dirs]
+    name: Check format
+    runs-on: ubuntu-2-core
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v6
+
+      - name: Setup mise-en-place
+        uses: jdx/mise-action@v4
+        env:
+          MISE_CEILING_PATHS: ${{ github.workspace }}
+        with:
+          working_directory: ${{ github.workspace }}/tf
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Check format
+        working-directory: ./tf
+        run: |
+          terraform fmt -check -diff -recursive .
+
+  plan:
+    if: ${{ (github.ref != 'refs/heads/main') && (needs.changed-dirs.outputs.matrix != '[]') && (needs.changed-dirs.outputs.matrix != '') }}
+    needs: [changed-dirs]
+    name: Plan changes for project '${{ matrix.project }}'
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(needs.changed-dirs.outputs.matrix) }}
+
+    runs-on: ubuntu-2-core
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v6
+
+      - name: Setup mise-en-place
+        uses: jdx/mise-action@v4
+        env:
+          MISE_CEILING_PATHS: ${{ github.workspace }}
+        with:
+          working_directory: ${{ github.workspace }}/tf
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create Terraform Plugin Cache Dir
+        run: mkdir -p ${{ env.TF_PLUGIN_CACHE_DIR }}
+
+      - name: Cache Terraform
+        uses: actions/cache@v5
+        with:
+          path: ${{ env.TF_PLUGIN_CACHE_DIR }}
+          key: ${{ runner.os }}-terraform-${{ matrix.project }}-${{ hashFiles(format('tf/{0}/.terraform.lock.hcl', matrix.project)) }}
+          restore-keys: ${{ runner.os }}-terraform-${{ matrix.project }}-
+
+      - name: Terraform Plan
+        working-directory: ./tf/${{ matrix.project }}
+        env:
+          PROJECT: ${{ matrix.project }}
+          CREDS_gcp_ra_production: ${{ secrets.TF_CREDS_GCP_RA_PRODUCTION }}
+          CREDS_gcp_ra_internal: ${{ secrets.TF_CREDS_GCP_RA_INTERNAL }}
+          CREDS_gcp_ra_bps: ${{ secrets.TF_CREDS_GCP_RA_BPS }}
+          TF_VAR_doc_api_ubuntu_user_password: ${{ secrets.TF_CREDS_DOC_API_UBUNTU_USER_PASSWORD }}
+          TF_VAR_doc_api_product_user_password: ${{ secrets.TF_CREDS_DOC_API_PRODUCT_USER_PASSWORD }}
+        run: |
+          # prepare credentials
+          CREDS_PATH=/tmp/creds.json
+          MODIFIED_PROJECT_NAME=CREDS_$(echo "$PROJECT" | sed 's/-/_/g')
+          printf '%s' "${!MODIFIED_PROJECT_NAME}" >| $CREDS_PATH
+          export GOOGLE_APPLICATION_CREDENTIALS=$CREDS_PATH
+
+          terraform init -lockfile=readonly
+
+          # plan and show the deployment
+          terraform plan -out plan.out
+          terraform show -json plan.out | tf-summarize -tree
+
+  deploy:
+    if: ${{ (github.ref == 'refs/heads/main') && (needs.changed-dirs.outputs.matrix != '[]') && (needs.changed-dirs.outputs.matrix != '') }}
+    needs: [changed-dirs]
+    name: Deploy changes to project '${{ matrix.project }}'
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(needs.changed-dirs.outputs.matrix) }}
+
+    runs-on: ubuntu-2-core
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v6
+
+      - name: Setup mise-en-place
+        uses: jdx/mise-action@v4
+        env:
+          MISE_CEILING_PATHS: ${{ github.workspace }}
+        with:
+          working_directory: ${{ github.workspace }}/tf
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create Terraform Plugin Cache Dir
+        run: mkdir -p ${{ env.TF_PLUGIN_CACHE_DIR }}
+
+      - name: Cache Terraform
+        uses: actions/cache@v5
+        with:
+          path: ${{ env.TF_PLUGIN_CACHE_DIR }}
+          key: ${{ runner.os }}-terraform-${{ matrix.project }}-${{ hashFiles(format('tf/{0}/.terraform.lock.hcl', matrix.project)) }}
+          restore-keys: ${{ runner.os }}-terraform-${{ matrix.project }}-
+
+      - name: Terraform Apply
+        working-directory: ./tf/${{ matrix.project }}
+        env:
+          PROJECT: ${{ matrix.project }}
+          CREDS_gcp_ra_production: ${{ secrets.TF_CREDS_GCP_RA_PRODUCTION }}
+          CREDS_gcp_ra_internal: ${{ secrets.TF_CREDS_GCP_RA_INTERNAL }}
+          CREDS_gcp_ra_bps: ${{ secrets.TF_CREDS_GCP_RA_BPS }}
+          TF_VAR_doc_api_ubuntu_user_password: ${{ secrets.TF_CREDS_DOC_API_UBUNTU_USER_PASSWORD }}
+          TF_VAR_doc_api_product_user_password: ${{ secrets.TF_CREDS_DOC_API_PRODUCT_USER_PASSWORD }}
+        run: |
+          # prepare credentials
+          CREDS_PATH=/tmp/creds.json
+          MODIFIED_PROJECT_NAME=CREDS_$(echo "$PROJECT" | sed 's/-/_/g')
+          printf '%s' "${!MODIFIED_PROJECT_NAME}" >| $CREDS_PATH
+          export GOOGLE_APPLICATION_CREDENTIALS=$CREDS_PATH
+
+          terraform init -lockfile=readonly
+
+          # plan and show the deployment
+          terraform plan -out plan.out
+          terraform show -json plan.out | tf-summarize -tree
+
+          # apply everything
+          terraform apply plan.out

@@ -1,0 +1,11 @@
+wms:
+  base_url: ""
+  username: ""
+  password: ""
+  fake_response_from_customer: true
+
+outbound_request_extra_headers:
+  - key: "X-Client-Instance-Id"
+    value: "ferko"
+
+connector_outbound_requests_logging: true

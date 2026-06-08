@@ -1,0 +1,37 @@
+# Add 'production' label to any change in production Ansible inventories / k8s definitions
+production:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'ansible/inventory/{mbtr01,nrky01,robe01,rovi01,rovi02,robe02,romu01,romu02,snmi01,tfco01,vppg01}.brightpick.ai/**/*'
+          - 'k8s/{mbtr01,nrky01,robe01,robe02,rovi01,rovi02,romu01,romu02,snmi01,tfco01,vppg01}.brightpick.ai/**/*'
+          - 'k8s/definitions/{mbtr01,nrky01,robe01,robe02,rovi01,rovi02,romu01,romu02,snmi01,tfco01,vppg01}.brightpick.ai/**/*'
+          - 'argocd/base/**/*'
+          - 'argocd/clusters/prod/**/*'
+admin:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'ansible/inventory/admin.int.ra.brightpick.ai/**/*'
+          - 'k8s/admin.int.ra.brightpick.ai/**/*'
+          - 'k8s/definitions/admin.int.ra.brightpick.ai/**/*'
+internal-prod:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'ansible/inventory/int.ra.brightpick.ai/**/*'
+          - 'k8s/int.ra.brightpick.ai/**/*'
+          - 'k8s/definitions/int.ra.brightpick.ai/**/*'
+toolchain:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'flake.*'
+          - '.github/**/*'
+          - '.envrc'
+          - '.gitignore'
+          - '.ci/**/*'
+terraform:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'tf/**/*'
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'docs/**/*'

@@ -1,0 +1,89 @@
+* @brightpick/devops
+
+k8s/definitions/gpga01.brightpick.ai/brightpick/kustomization.yaml @brightpick/devops
+k8s/definitions/gppa01.brightpick.ai/brightpick/kustomization.yaml @brightpick/devops
+k8s/definitions/mbtr01.brightpick.ai/brightpick/kustomization.yaml @brightpick/devops
+k8s/definitions/mcca01.brightpick.ai/brightpick/kustomization.yaml @brightpick/devops
+k8s/definitions/nrky01.brightpick.ai/brightpick/kustomization.yaml @brightpick/devops
+k8s/definitions/robe01.brightpick.ai/brightpick/kustomization.yaml @brightpick/devops
+k8s/definitions/robe02.brightpick.ai/brightpick/kustomization.yaml @brightpick/devops
+k8s/definitions/romu01.brightpick.ai/brightpick/kustomization.yaml @brightpick/devops
+k8s/definitions/romu02.brightpick.ai/brightpick/kustomization.yaml @brightpick/devops
+k8s/definitions/rovi01.brightpick.ai/brightpick/kustomization.yaml @brightpick/devops
+k8s/definitions/rovi02.brightpick.ai/brightpick/kustomization.yaml @brightpick/devops
+k8s/definitions/sctn01.brightpick.ai/brightpick/kustomization.yaml @brightpick/devops
+k8s/definitions/snmi01.brightpick.ai/brightpick/kustomization.yaml @brightpick/devops
+k8s/definitions/tfco01.brightpick.ai/brightpick/kustomization.yaml @brightpick/devops
+k8s/definitions/vppg01.brightpick.ai/brightpick/kustomization.yaml @brightpick/devops
+k8s/definitions/sctn01.brightpick.ai/brightpick/kustomization.yaml @brightpick/devops
+
+k8s/definitions/gpga01.brightpick.ai/brightpick/values.yaml @brightpick/devops @simongrac @namesny @Photoneo-Gregus @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+k8s/definitions/gppa01.brightpick.ai/brightpick/values.yaml @brightpick/devops @simongrac @namesny @Photoneo-Gregus @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+k8s/definitions/mbtr01.brightpick.ai/brightpick/values.yaml @brightpick/devops @simongrac @namesny @Photoneo-Gregus @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+k8s/definitions/mcca01.brightpick.ai/brightpick/values.yaml @brightpick/devops @simongrac @namesny @Photoneo-Gregus @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+k8s/definitions/nrky01.brightpick.ai/brightpick/values.yaml @brightpick/devops @simongrac @namesny @Photoneo-Gregus @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+k8s/definitions/robe01.brightpick.ai/brightpick/values.yaml @brightpick/devops @simongrac @namesny @Photoneo-Gregus @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+k8s/definitions/robe02.brightpick.ai/brightpick/values.yaml @brightpick/devops @simongrac @namesny @Photoneo-Gregus @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+k8s/definitions/romu01.brightpick.ai/brightpick/values.yaml @brightpick/devops @simongrac @namesny @Photoneo-Gregus @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+k8s/definitions/romu02.brightpick.ai/brightpick/values.yaml @brightpick/devops @simongrac @namesny @Photoneo-Gregus @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+k8s/definitions/rovi01.brightpick.ai/brightpick/values.yaml @brightpick/devops @simongrac @namesny @Photoneo-Gregus @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+k8s/definitions/rovi02.brightpick.ai/brightpick/values.yaml @brightpick/devops @simongrac @namesny @Photoneo-Gregus @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+k8s/definitions/sctn01.brightpick.ai/brightpick/values.yaml @brightpick/devops @simongrac @namesny @Photoneo-Gregus @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+k8s/definitions/snmi01.brightpick.ai/brightpick/values.yaml @brightpick/devops @simongrac @namesny @Photoneo-Gregus @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+k8s/definitions/tfco01.brightpick.ai/brightpick/values.yaml @brightpick/devops @simongrac @namesny @Photoneo-Gregus @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+argocd/clusters/prod/*.brightpick.ai/brightpick.yaml @brightpick/devops @simongrac @namesny @Photoneo-Gregus @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+argocd/clusters/prod/*.brightpick.ai/runners.yaml @brightpick/devops @simongrac @namesny @Photoneo-Gregus @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+
+k8s/definitions/vppg01.brightpick.ai/brightpick/values.yaml @brightpick/devops @simongrac @namesny @Photoneo-Gregus @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+k8s/definitions/sctn01.brightpick.ai/brightpick/values.yaml @brightpick/devops @simongrac @namesny @Photoneo-Gregus @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+
+k8s/definitions/*.brightpick.ai/prometheus/runner-targets @brightpick/devops @brightpick/sw-delivery-deployments
+k8s/definitions/bpsg04.brightpick.ai/prometheus/runner-targets.yaml @brightpick/devops @brightpick/sw-delivery-deployments
+
+k8s/definitions/common/grafana-provisioning/data/dashboards/product @brightpick/devops @PeterHBP
+
+k8s/gpga01.brightpick.ai/brightpick.yml @brightpick/devops
+k8s/gppa01.brightpick.ai/brightpick.yml @brightpick/devops
+k8s/mbtr01.brightpick.ai/brightpick.yml @brightpick/devops
+k8s/mcca01.brightpick.ai/brightpick.yml @brightpick/devops
+k8s/nrky01.brightpick.ai/brightpick.yml @brightpick/devops
+k8s/robe01.brightpick.ai/brightpick.yml @brightpick/devops
+k8s/robe02.brightpick.ai/brightpick.yml @brightpick/devops
+k8s/romu01.brightpick.ai/brightpick.yml @brightpick/devops
+k8s/romu02.brightpick.ai/brightpick.yml @brightpick/devops
+k8s/rovi01.brightpick.ai/brightpick.yml @brightpick/devops
+k8s/rovi02.brightpick.ai/brightpick.yml @brightpick/devops
+k8s/sctn01.brightpick.ai/brightpick.yml @brightpick/devops
+k8s/snmi01.brightpick.ai/brightpick.yml @brightpick/devops
+k8s/tfco01.brightpick.ai/brightpick.yml @brightpick/devops
+k8s/vppg01.brightpick.ai/brightpick.yml @brightpick/devops
+k8s/sctn01.brightpick.ai/brightpick.yml @brightpick/devops
+
+ansible/inventory/gpga01.brightpick.ai/hosts.yml @brightpick/devops @simongrac @Photoneo-Gregus @kovacovsky @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+ansible/inventory/gppa01.brightpick.ai/hosts.yml @brightpick/devops @simongrac @Photoneo-Gregus @kovacovsky @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+ansible/inventory/mbtr01.brightpick.ai/hosts.yml @brightpick/devops @simongrac @Photoneo-Gregus @kovacovsky @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+ansible/inventory/mcca01.brightpick.ai/hosts.yml @brightpick/devops @simongrac @Photoneo-Gregus @kovacovsky @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+ansible/inventory/nrky01.brightpick.ai/hosts.yml @brightpick/devops @simongrac @Photoneo-Gregus @kovacovsky @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+ansible/inventory/robe01.brightpick.ai/hosts.yml @brightpick/devops @simongrac @Photoneo-Gregus @kovacovsky @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+ansible/inventory/robe02.brightpick.ai/hosts.yml @brightpick/devops @simongrac @Photoneo-Gregus @kovacovsky @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+ansible/inventory/romu01.brightpick.ai/hosts.yml @brightpick/devops @simongrac @Photoneo-Gregus @kovacovsky @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+ansible/inventory/romu02.brightpick.ai/hosts.yml @brightpick/devops @simongrac @Photoneo-Gregus @kovacovsky @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+ansible/inventory/rovi01.brightpick.ai/hosts.yml @brightpick/devops @simongrac @Photoneo-Gregus @kovacovsky @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+ansible/inventory/rovi02.brightpick.ai/hosts.yml @brightpick/devops @simongrac @Photoneo-Gregus @kovacovsky @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+ansible/inventory/sctn01.brightpick.ai/hosts.yml @brightpick/devops @simongrac @Photoneo-Gregus @kovacovsky @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+ansible/inventory/snmi01.brightpick.ai/hosts.yml @brightpick/devops @simongrac @Photoneo-Gregus @kovacovsky @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+ansible/inventory/tfco01.brightpick.ai/hosts.yml @brightpick/devops @simongrac @Photoneo-Gregus @kovacovsky @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+ansible/inventory/tfco02.brightpick.ai/hosts.yml @brightpick/devops @simongrac @Photoneo-Gregus @kovacovsky @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+ansible/inventory/vppg01.brightpick.ai/hosts.yml @brightpick/devops @simongrac @Photoneo-Gregus @kovacovsky @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+ansible/inventory/sctn01.brightpick.ai/hosts.yml @brightpick/devops @simongrac @Photoneo-Gregus @kovacovsky @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip @SamuelMalisek @SlavomirStosel
+
+ansible/inventory/manufacturing.brightpick.ai/awx-runners-inventory/hosts.yml @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip
+
+ansible/files @brightpick/devops @simongrac @Photoneo-Gregus @MatusKasanovsky @kostrian @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip
+
+ansible/inventory/admin.int.ra.brightpick.ai @brightpick/devops
+k8s/admin.int.ra.brightpick.ai @brightpick/devops
+tf @brightpick/devops
+.github @brightpick/devops
+.ci/scripts/qa-configuration-update @brightpick/devops @Photoneo-Gregus
+.claude @brightpick/devops @Viktor-Dluhos @Lukasor @Jakub-Ivan @KarolAdamFIlip

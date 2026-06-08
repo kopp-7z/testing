@@ -1,0 +1,21 @@
+sensor_tote_presence_count_threshold: 2
+polling_rate_seconds: 0.5
+all_sensors_must_confirm_tote_presence: false
+spawn_tote_also_without_code: true
+tote_presence_sensors:
+  sensor_queue_01:
+    type: FAKE_WITH_QUEUE
+    visual_id: 1
+    connection:
+      url: ""
+    fake_with_queue:
+      mode: manual
+      manual:
+        tote_present: false
+        queue_size: 5
+      automatic:
+        initial_queue_size: 5
+        advance_delay_seconds: 100.0
+        incoming_interval_seconds: 300.0
+        max_queue_size: 5
+        refill_batch_size: 1

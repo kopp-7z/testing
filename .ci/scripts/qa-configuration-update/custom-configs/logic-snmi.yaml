@@ -1,0 +1,55 @@
+managers:
+  picker:
+    use_fake_client: true
+  carry:
+    use_db_in_case_of_bad_tote_scan: always_use_db
+  charging:
+    enable_manager: true
+    expected_recharge_rate_battery_level_per_second: 0.5
+    expected_discharge_rate_battery_level_per_second: 0.0002
+
+init:
+  prestart:
+    update_tote_positions_in_db_on_start: true
+  update_tote_positions_in_db_on_start: false
+
+tote:
+  order_tote_code_valid_regexes: ["^2[0-9]{6}$"]
+  storage_tote_code_valid_regexes: ["^1[0-9]{6}$"]
+
+runner_monitor:
+  wrong_solution_alert_configuration:
+    compare_solution_version: false
+    compare_solution_hash: false
+
+debug:
+  storage_tote_and_sku_generator:
+    number_of_skus: 100
+    sku_classes:
+      - id: hupi_class
+        percentage_in_skus: 100
+        percentage_in_order_lines: 100
+        pickable_only_by_hupi: true
+        units_per_compartment:
+          type: NORMAL
+          normal_mean: 1000
+  order_generation:
+    number_of_order_lines:
+      type: UNIFORM
+      uniform_interval: [10, 30]
+    units_per_order_line:
+      type: UNIFORM
+      uniform_interval: [1, 3]
+  remove_order_tote_for_finished_order: true
+  generate_order_tote_at_input: GENERATE_NOT_ASSIGNED_TO_ORDER
+  generate_orders_with_api: true
+  recalled_storage_tote_finish: REMOVE
+  logic_fleet_process: SEPARATED
+  time:
+    time_evolution: STEP_REAL_TIME
+    time_factor: 2.5
+  virtual_fleet:
+    enabled: true
+    persistent_state: true
+    publish_robot_state_period: 0.5
+    max_speed_up: 1

@@ -1,0 +1,28 @@
+spawn_tote_also_without_code: false
+fake_barcode_scanner_code_regexes: ["^0[0-9]{7}$"]
+tote_presence_sensors:
+  occupancy_sensor_01:
+    connection:
+      url: ""
+    type: FAKE_SIMPLE
+  occupancy_sensor_02:
+    connection:
+      url: ""
+    type: FAKE_SIMPLE
+  occupancy_sensor_03:
+    connection:
+      url: ""
+    type: FAKE_SIMPLE
+barcode_scanners:
+  barcode_scanner_01:
+    connection:
+      url: ""
+    type: FAKE
+  barcode_scanner_02:
+    connection:
+      url: ""
+    type: FAKE
+  barcode_scanner_03:
+    connection:
+      url: ""
+    type: FAKE
